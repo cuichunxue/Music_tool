@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540"><defs><linearGradient id="s" x2="0" y2="1"><stop stop-color="#34436f"/><stop offset=".55" stop-color="#e0703f"/><stop offset="1" stop-color="#ffc46b"/></linearGradient><linearGradient id="w" x2="0" y2="1"><stop stop-color="#1b8a9a"/><stop offset="1" stop-color="#0e4960"/></linearGradient></defs>
+<path fill="url(#s)" d="M0 0h960v340H0z"/><circle cx="600" cy="300" r="105" fill="#ffe7a8"/><path fill="#4b3d5e" d="M0 340V292l90-34 60 12 90-62 80 54 70-20 130 98z"/><path fill="url(#w)" d="M0 340h960v200H0z"/>
+<g fill="#ffe0a0"><path d="M500 352h200v7H500zM530 374h140v7H530zM480 398h210v7H480zM555 422h90v7h-90zM520 448h150v7H520z"/></g>
+<path fill="#e8c48c" d="M0 540v-62q220-50 450 10 230 42 510 14v38z"/><path fill="none" stroke="#fff" stroke-width="7" opacity=".8" d="M0 474q220-50 450 10 230 42 510 14"/>
+<g fill="none" stroke="#1d2238" stroke-linecap="round"><path stroke-width="17" d="M170 510Q200 330 262 168"/><path stroke-width="20" d="M262 168q-70-62-150-14M262 168q-30-92-112-100M262 168q40-90 128-78M262 168q80-36 142 32M262 168q-72 0-112 76M262 168q52 24 62 100"/></g></svg>

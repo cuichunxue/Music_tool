@@ -6,7 +6,8 @@
 |---|---|
 | `mvs.js` | MVの一覧。**登録はここだけ直せばよい** |
 | `covers/` | 一覧の画像（16:9。svg / webp / jpg） |
-| `videos/` | 動画ファイル |
+| `posters/` | 縦長動画の再生前の画像（9:16） |
+| `videos/` | 動画ファイル（MP4、H.264 / AAC） |
 | `index.html` / `style.css` / `app.js` | サイト本体 |
 
 ## MVを登録する（全員に見える）
@@ -14,7 +15,8 @@
 1. 動画を `videos/<id>.mp4` に置く。長い動画は YouTube に上げるほうが軽い
    （GitHub の上限は1ファイル100MB、ブラウザからのアップロードは25MB）
 2. `mvs.js` の該当の作品に `video: "videos/<id>.mp4"` か `youtube: "動画ID"` を書く
-3. `index.html` の `?v=` の数字を1つ上げる（古い一覧が端末に残らないように）
+3. 縦長の動画には `tall: true` と `poster` も書く
+4. `index.html` の `?v=` の数字を1つ上げる（古い一覧が端末に残らないように）
 
 `video` / `youtube` / `page` がすべて空の作品は「動画準備中」と表示されます。
 

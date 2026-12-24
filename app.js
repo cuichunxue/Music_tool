@@ -27,6 +27,7 @@ let added = load("added", []), favs = load("favs", []), stored = new Set();
 let query = "", tag = "", url = null, shown = 0;
 const all = () => [...added, ...window.MVS];
 const find = id => all().find(m => m.id === id);
+const lang = m => m.lang ? ` lang="${esc(m.lang)}"` : "";
 const ready = m => !!(m.video || m.youtube || m.page || stored.has(m.id));
 
 const cover = (m, link = true) => {
@@ -35,7 +36,7 @@ const cover = (m, link = true) => {
 };
 const meta = m => [m.duration && time(m.duration), m.bpm && m.bpm + " BPM", m.date && m.date.replace("-", "年") + "月", m.local && "この端末だけ"].filter(Boolean).join("　");
 const shape = m => m.sections && m.duration ? `<div class="shape" aria-hidden="true">${m.sections.map(([t], i) => `<i style="flex:${((m.sections[i + 1]?.[0] ?? m.duration) - t).toFixed(1)}"></i>`).join("")}</div>` : "";
-const card = m => `<li>${cover(m)}${shape(m)}<h3><a href="#/play/${encodeURIComponent(m.id)}">${esc(m.title)}</a></h3><p>${esc(m.lead || m.description)}</p><p class="meta">${esc(meta(m))}</p></li>`;
+const card = m => `<li>${cover(m)}${shape(m)}<h3><a href="#/play/${encodeURIComponent(m.id)}"${lang(m)}>${esc(m.title)}</a></h3><p>${esc(m.lead || m.description)}</p><p class="meta">${esc(meta(m))}</p></li>`;
 const grid = l => `<ul class="grid">${l.map(card).join("")}</ul>`;
 
 function results() {
@@ -47,7 +48,7 @@ function home() {
   const m = all().find(ready) || all()[0];
   const tags = [...new Set(all().flatMap(x => x.tags || []))];
   if (!tags.includes(tag)) tag = "";
-  $("#view").innerHTML = (m ? `<section class="hero">${cover(m)}<div><h1>${esc(m.title)}</h1><p>${esc(m.description || m.lead)}</p><a class="btn main" href="#/play/${encodeURIComponent(m.id)}">${ready(m) ? "再生する" : "くわしく見る"}</a></div></section>` : "") +
+  $("#view").innerHTML = (m ? `<section class="hero">${cover(m)}<div><h1${lang(m)}>${esc(m.title)}</h1><p>${esc(m.description || m.lead)}</p><a class="btn main" href="#/play/${encodeURIComponent(m.id)}">${ready(m) ? "再生する" : "くわしく見る"}</a></div></section>` : "") +
     `<div class="bar"><input id="q" type="search" placeholder="曲名や雰囲気でさがす" aria-label="MVをさがす" value="${esc(query)}"><div class="tags" role="group" aria-label="雰囲気で絞り込む">${tags.map(t => `<button class="tag" data-tag="${esc(t)}" aria-pressed="${t === tag}">${esc(t)}</button>`).join("")}</div></div><div id="list" aria-live="polite"></div>`;
   $("#q").oninput = e => { query = e.target.value; results(); };
   $("#view").querySelectorAll(".tag").forEach(b => b.onclick = () => {
@@ -68,18 +69,19 @@ async function play(id) {
   if (turn !== shown) return;
   if (blob) url = URL.createObjectURL(blob);
   const src = m.video || url;
-  const stage = src ? `<video src="${esc(src)}" controls playsinline preload="metadata"${m.cover ? ` poster="${esc(m.cover)}"` : ""}></video>`
+  const stage = src ? `<video src="${esc(src)}" controls playsinline preload="metadata"${m.poster || m.cover ? ` poster="${esc(m.poster || m.cover)}"` : ""}></video>`
     : m.youtube ? `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(m.youtube)}?playsinline=1" title="${esc(m.title)}" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`
     : m.page ? `<iframe src="${esc(m.page)}" title="${esc(m.title)}" allow="autoplay; fullscreen" allowfullscreen></iframe>`
     : `${m.cover ? `<img src="${esc(m.cover)}" alt="">` : ""}<div class="pend"><strong>動画準備中</strong><p>動画ファイルを持っていれば、この端末で今すぐ見られます。</p><button class="btn" id="pick">動画を選ぶ</button><input id="file" type="file" accept="video/*" hidden><p id="pickMsg" role="alert"></p></div>`;
   const l = all(), next = l.length > 1 ? l[(l.indexOf(m) + 1) % l.length] : null, fav = () => favs.includes(id);
-  $("#view").innerHTML = `<div class="stage">${stage}</div>` +
+  $("#view").innerHTML = `<div class="stage${m.tall && src ? " tall" : ""}">${stage}</div>` +
     (m.sections ? `<div class="chap" role="group" aria-label="曲の構成">${m.sections.map(([t, n]) => `<button data-t="${t}"${src ? "" : " disabled"}>${esc(n)}<span>${time(t)}</span></button>`).join("")}</div>` : "") +
-    `<div class="info"><div><h1>${esc(m.title)}</h1><p>${esc(m.description || m.lead)}</p><p class="meta">${esc(meta(m))}</p></div><div class="row"><button class="btn" id="fav" aria-pressed="${fav()}">${fav() ? "お気に入りから外す" : "お気に入りに入れる"}</button>${m.local ? "" : `<button class="btn" id="share">リンクを送る</button>`}${blob && !m.local ? `<button class="btn" id="drop">選んだ動画を外す</button>` : ""}${m.local ? `<button class="btn" id="del">削除する</button>` : ""}</div></div>` +
+    `<div class="info"><div><h1${lang(m)}>${esc(m.title)}</h1><p>${esc(m.description || m.lead)}</p><p class="meta">${esc(meta(m))}</p></div><div class="row"><button class="btn" id="fav" aria-pressed="${fav()}">${fav() ? "お気に入りから外す" : "お気に入りに入れる"}</button>${m.local ? "" : `<button class="btn" id="share">リンクを送る</button>`}${blob && !m.local ? `<button class="btn" id="drop">選んだ動画を外す</button>` : ""}${m.local ? `<button class="btn" id="del">削除する</button>` : ""}</div></div>` +
     (next ? `<h2>ほかのMV</h2>${grid(l.filter(x => x !== m))}` : "");
   document.title = m.title + " | MV JUKEBOX";
   const v = $(".stage video"), ch = [...$("#view").querySelectorAll(".chap button")];
   if (v) {
+    v.onloadedmetadata = () => { if (v.videoWidth) v.parentNode.classList.toggle("tall", v.videoHeight > v.videoWidth); };
     ch.forEach(b => b.onclick = () => { v.currentTime = +b.dataset.t; v.play().catch(() => {}); });
     v.ontimeupdate = () => { const n = ch.findLast?.(b => +b.dataset.t <= v.currentTime + .05); ch.forEach(b => b.classList.toggle("now", b === n)); };
     // 動画が終わったら、再生できる次のMVへ進む
@@ -112,6 +114,9 @@ async function play(id) {
 }
 function route() {
   shown++;
+  // 前の動画の読み込みを止める（残すと通信がたまり、次の動画が始まらなくなる）
+  const old = $(".stage video");
+  if (old) { old.pause(); old.removeAttribute("src"); old.load(); }
   if (url) { URL.revokeObjectURL(url); url = null; }
   document.title = "MV JUKEBOX";
   const h = location.hash, p = h.match(/^#\/play\/(.+)$/);

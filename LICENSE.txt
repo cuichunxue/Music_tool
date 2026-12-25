@@ -1,8 +1,8 @@
-Copyright (c) 2026 cuichunxue. All rights reserved.
+Copyright (c) 2026 Sai. All rights reserved.
 
 【日本語】
 このリポジトリとサイトに含まれる楽曲、歌詞、映像、画像、文章、プログラムの
-権利は、cuichunxue または各権利者に帰属します。
+権利は、Sai または各権利者に帰属します。
 
 できること
 - サイト上での視聴
@@ -22,7 +22,7 @@ GitHub上で認められる閲覧・フォークは、この限りではあり�
 
 [English]
 All music, lyrics, videos, images, text and code in this repository and site
-belong to cuichunxue or their respective owners. You may watch the works on the
+belong to Sai or their respective owners. You may watch the works on the
 site and share links to it. Without prior written permission you may not copy,
 redistribute, re-upload, modify, remix, use commercially, or use as training
 data for AI / machine learning any part of them.

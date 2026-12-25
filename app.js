@@ -34,14 +34,14 @@ const cover = (m, link = true) => {
   const inner = (m.cover ? `<img src="${esc(m.cover)}" alt="">` : `<span class="blank">${esc(m.title)}</span>`) + (ready(m) ? "" : `<span class="wait">動画準備中</span>`);
   return link ? `<a class="cover" href="#/play/${encodeURIComponent(m.id)}" tabindex="-1" aria-hidden="true">${inner}</a>` : inner;
 };
-const meta = m => [m.duration && time(m.duration), m.bpm && m.bpm + " BPM", m.date && m.date.replace("-", "年") + "月", m.local && "この端末だけ"].filter(Boolean).join("　");
+const meta = m => [m.artist, m.duration && time(m.duration), m.bpm && m.bpm + " BPM", m.date && m.date.replace("-", "年") + "月", m.local && "この端末だけ"].filter(Boolean).join("　");
 const shape = m => m.sections && m.duration ? `<div class="shape" aria-hidden="true">${m.sections.map(([t], i) => `<i style="flex:${((m.sections[i + 1]?.[0] ?? m.duration) - t).toFixed(1)}"></i>`).join("")}</div>` : "";
 const card = m => `<li>${cover(m)}${shape(m)}<h3><a href="#/play/${encodeURIComponent(m.id)}"${lang(m)}>${esc(m.title)}</a></h3><p>${esc(m.lead || m.description)}</p><p class="meta">${esc(meta(m))}</p></li>`;
 const grid = l => `<ul class="grid">${l.map(card).join("")}</ul>`;
 
 function results() {
   const words = norm(query).split(/\s+/).filter(Boolean);
-  const l = all().filter(m => (!tag || (m.tags || []).includes(tag)) && words.every(w => norm([m.title, m.lead, m.description, m.keywords, ...(m.tags || [])].join(" ")).includes(w)));
+  const l = all().filter(m => (!tag || (m.tags || []).includes(tag)) && words.every(w => norm([m.title, m.artist, m.lead, m.description, m.keywords, ...(m.tags || [])].join(" ")).includes(w)));
   $("#list").innerHTML = l.length ? grid(l) : `<p class="empty">見つかりませんでした。ことばを短くするか、絞り込みを外してみてください。</p>`;
 }
 function home() {

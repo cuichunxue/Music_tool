@@ -7,6 +7,7 @@
  *   page:    "works/xxx/index.html"        ブラウザで動くHTML作品
  *
  * 縦長の動画は tall: true と poster（縦長の静止画）を書くと、再生画面が最初から縦長になる。
+ * artist はアーティスト名（省略可）。
  * lang は曲名の言語（"zh-Hans" など。漢字の字形を合わせるため。日本語なら省略）。
  *
  * sections は曲の構成 [開始秒, 名前]。書くとカードに帯が出て、再生画面で頭出しできる（省略可）。
@@ -20,6 +21,7 @@ window.MVS = [
     tags: ["アニメMV", "中国語", "人生"],
     keywords: "天地は我が歩くまま てんち 旅 自由 汽車 tiandi ren wo zou",
     cover: "covers/tiandi-mv.jpg", poster: "posters/tiandi-mv.jpg", tall: true,
+    artist: "Sai",
     duration: 197.2,
     video: "videos/tiandi-mv.mp4", youtube: "", page: ""
   },
@@ -31,6 +33,7 @@ window.MVS = [
     tags: ["アニメMV", "中国語", "人生"],
     keywords: "當年我也闖天下 当年 若いころ 夢 駅 お茶 急須 dangnian wo ye chuang tianxia",
     cover: "covers/dangnian-mv.jpg", poster: "posters/dangnian-mv.jpg", tall: true,
+    artist: "Sai",
     duration: 245.2,
     video: "videos/dangnian-mv.mp4", youtube: "", page: ""
   },
@@ -42,6 +45,7 @@ window.MVS = [
     tags: ["アニメMV", "中国語", "恋", "青春"],
     keywords: "我以為你也喜歡我 片思い 学校 桜 告白 初恋 wo yiwei ni ye xihuan wo",
     cover: "covers/wo-yiwei-mv.jpg", poster: "posters/wo-yiwei-mv.jpg", tall: true,
+    artist: "Sai",
     duration: 346.8,
     video: "videos/wo-yiwei-mv.mp4", youtube: "", page: ""
   },
@@ -53,6 +57,7 @@ window.MVS = [
     tags: ["歌詞つき", "中国語", "恋", "青春"],
     keywords: "我以為你也喜歡我 片思い 学校 告白 初恋 リリック wo yiwei ni ye xihuan wo",
     cover: "covers/wo-yiwei-lyric.jpg", poster: "posters/wo-yiwei-lyric.jpg", tall: true,
+    artist: "Sai",
     duration: 346.8,
     video: "videos/wo-yiwei-lyric.mp4", youtube: "", page: ""
   },
@@ -64,6 +69,7 @@ window.MVS = [
     tags: ["歌詞つき", "中国語", "人生"],
     keywords: "致一事無成的自己 四十歳 乾杯 酒 zhi yishi wucheng de ziji",
     cover: "covers/zhi-ziji.jpg", poster: "posters/zhi-ziji.jpg", tall: true,
+    artist: "Sai",
     duration: 422.4,
     video: "videos/zhi-ziji.mp4", youtube: "", page: ""
   },
@@ -75,6 +81,7 @@ window.MVS = [
     tags: ["歌詞つき", "中国語", "人生"],
     keywords: "北京還沒實現的夢 ペキン ぺきん 上京 母 故郷 beijing",
     cover: "covers/beijing-meng.jpg", poster: "posters/beijing-meng.jpg", tall: true,
+    artist: "Sai",
     duration: 374.8,
     video: "videos/beijing-meng.mp4", youtube: "", page: ""
   },
@@ -86,6 +93,7 @@ window.MVS = [
     tags: ["歌詞つき", "英語", "恋"],
     keywords: "アイド チューズ ユー アゲイン ラブソング love song",
     cover: "covers/choose-you-again.jpg", poster: "posters/choose-you-again.jpg", tall: true,
+    artist: "Sai",
     duration: 409.6,
     video: "videos/choose-you-again.mp4", youtube: "", page: ""
   },
@@ -97,6 +105,7 @@ window.MVS = [
     tags: ["歌詞つき", "日本語", "恋", "青春"],
     keywords: "はしれ 好きだ 君が好きだ 告白 教室 帰り道 ショート",
     cover: "covers/hashire.jpg", poster: "posters/hashire.jpg", tall: true,
+    artist: "Sai",
     duration: 43,
     video: "videos/hashire.mp4", youtube: "", page: ""
   },

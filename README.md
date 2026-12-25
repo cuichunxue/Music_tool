@@ -32,4 +32,4 @@ python3 -m http.server 8000
 
 ## 利用条件
 
-© 2026 cuichunxue. All rights reserved. 楽曲・映像・画像・プログラムの無断転載、再配布、改変、商用利用、AI学習への利用を禁じます。くわしくは [LICENSE.txt](LICENSE.txt)。
+© 2026 Sai. All rights reserved. 楽曲・映像・画像・プログラムの無断転載、再配布、改変、商用利用、AI学習への利用を禁じます。くわしくは [LICENSE.txt](LICENSE.txt)。

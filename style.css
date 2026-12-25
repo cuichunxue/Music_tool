@@ -45,3 +45,4 @@ footer{display:flex;justify-content:space-between;align-items:center;border-top:
 dialog{border:0;border-radius:8px;background:var(--bg);color:inherit;width:min(480px,calc(100% - 28px));padding:22px}dialog::backdrop{background:rgba(8,14,18,.65)}
 form{display:grid;gap:14px}form h2{margin:0}label{font-weight:600;font-size:15px;display:grid;gap:4px}.note{font-size:14px;color:var(--sub)}.err{color:var(--red);font-size:14px}.err:empty{display:none}
 @media(max-width:760px){.hero{grid-template-columns:1fr;gap:16px;margin-bottom:34px}input,textarea{font-size:16px}}
+#addBtn{white-space:nowrap;flex:none}

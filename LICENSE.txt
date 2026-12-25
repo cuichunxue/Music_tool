@@ -1,0 +1,34 @@
+Copyright (c) 2026 cuichunxue. All rights reserved.
+
+【日本語】
+このリポジトリとサイトに含まれる楽曲、歌詞、映像、画像、文章、プログラムの
+権利は、cuichunxue または各権利者に帰属します。
+
+できること
+- サイト上での視聴
+- サイトや作品ページへのリンク、URLの共有
+
+事前の書面による許可なくできないこと
+- 複製、ダウンロードしての再配布、ほかのサイトやSNSへの転載・再アップロード
+- 改変、切り抜き、リミックス、翻案
+- 商用利用
+- AI・機械学習の学習データとしての利用
+
+著作権法で認められた利用（引用、私的使用など）と、GitHubの利用規約により
+GitHub上で認められる閲覧・フォークは、この限りではありません。
+第三者の素材やサービスに由来する部分には、それぞれの条件が適用されます。
+
+許可の相談: https://github.com/cuichunxue/Music_tool/issues
+
+[English]
+All music, lyrics, videos, images, text and code in this repository and site
+belong to cuichunxue or their respective owners. You may watch the works on the
+site and share links to it. Without prior written permission you may not copy,
+redistribute, re-upload, modify, remix, use commercially, or use as training
+data for AI / machine learning any part of them.
+
+This does not limit uses permitted by copyright law, or the viewing and forking
+on GitHub permitted by the GitHub Terms of Service. Third-party material is
+subject to its own terms.
+
+Provided "as is", without warranty of any kind.
